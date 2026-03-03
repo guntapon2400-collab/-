@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Be my Valentine?</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffeef2; /* สีชมพูอ่อน */
+            font-family: 'Arial', sans-serif;
+        }
+        .container { text-align: center; }
+        h1 { color: #d63384; font-size: 3rem; }
+        
+        /* สไตล์ปุ่ม Yes (สีเขียวแบบในรูป) */
+        .yes-button {
+            font-size: 1.5em;
+            padding: 10px 20px;
+            margin-right: 10px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* สไตล์ปุ่ม No (สีแดง) */
+        .no-button {
+            font-size: 1.5em;
+            padding: 10px 20px;
+            background-color: #f44336;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            position: absolute; /* สำคัญ: เพื่อให้ปุ่มวิ่งหนีได้ */
+            transition: 0.3s;
+        }
+
+        img { width: 250px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="question">แว่นตัวอ้วนจริงมั้ย??</h1>
+        <img id="cat-img" src="https://scontent.cdninstagram.com/v/t51.82787-15/640409069_17977783865974739_1841890187338014390_n.png?_nc_cat=101&ccb=7-5&_nc_sid=ecb677&_nc_ohc=t-_oq3dD7NcQ7kNvwH7-YIE&_nc_oc=AdlZkoDsGqZyW5tdY4kpvWkY3gNLBvIRrI963XjRzF4q1013nOQsbnSLT17dezu1HR9ucDMb4w-rh0UWeXOgaeKD&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=FdakRRm1FEmUlo6kwObXIA&_nc_ss=8&oh=00_AfzJtWIO0ep0OKpCD9aOZbvzfr2-wwEdLn53LUUL_R0nww&oe=69AC8A50" alt="Cute Cat">
+        <div style="margin-top: 30px;">
+            <button class="yes-button" onclick="celebrate()">จริงมากๆ</button>
+            <button class="no-button" id="noBtn" onmouseover="moveButton()">ไม่จริงงง</button>
+        </div>
+    </div>
+
+    <script>
+        // ฟังก์ชันทำให้ปุ่ม No วิ่งหนีเมื่อเอาเมาส์ไปชี้
+        function moveButton() {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            const noBtn = document.getElementById('noBtn');
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        // ฟังก์ชันเมื่อกด Yes
+        function celebrate() {
+            document.getElementById('question').innerHTML = "ยอมรับแล้วว ไอตัวอ้วนนนนน :3";
+            document.getElementById('cat-img').src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHpobjBqcHppYTNnYnh4ZzR6NHR6NHR6NHR6NHR6NHR6NHR6NHR6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/KZT1K9488NfDq/giphy.gif";
+            document.getElementById('noBtn').style.display = 'none'; // ซ่อนปุ่ม No
+        }
+    </script>
+
+</body>
+</html>
